@@ -8,6 +8,13 @@
       "when": 1795431686472,
       "tag": "0000_restrict_selected_dashboard_reads_to_approved_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795431796597,
+      "tag": "0001_limit_dashboard_approval_table_privileges",
+      "breakpoints": true
     }
   ]
 }
