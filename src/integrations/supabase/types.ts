@@ -116,6 +116,21 @@ export type Database = {
           },
         ]
       }
+      dashboard_access: {
+        Row: {
+          approved_at: string
+          user_id: string
+        }
+        Insert: {
+          approved_at?: string
+          user_id: string
+        }
+        Update: {
+          approved_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       equipment: {
         Row: {
           active: boolean | null
