@@ -25,6 +25,7 @@ export type Database = {
           token_prefix: string
           ultimo_uso_em: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -65,6 +66,7 @@ export type Database = {
           trips: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           date: string
@@ -121,6 +123,7 @@ export type Database = {
           approved_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string
           user_id: string
@@ -140,6 +143,7 @@ export type Database = {
           id: string
           type: Database["public"]["Enums"]["equipment_type"]
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           capacity_tons?: number | null
@@ -164,6 +168,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -188,6 +193,7 @@ export type Database = {
           status: string | null
           type: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -237,6 +243,7 @@ export type Database = {
           planned_tons: number
           planned_trips: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           date: string
@@ -289,6 +296,7 @@ export type Database = {
           turno: string | null
           utilizacao_ut: number | null
         }
+        ComputedFields: never
         Insert: {
           acumulado_mes?: number | null
           atualizado_em?: string
@@ -351,6 +359,7 @@ export type Database = {
           turno: string
           ut: number | null
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           data_referencia: string
@@ -390,6 +399,7 @@ export type Database = {
           toneladas: number
           turno: string
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           data_referencia: string
@@ -423,12 +433,13 @@ export type Database = {
           hora: number | null
           id: string
           material: string | null
-          raw: Json
+          raw: NonNullable<Json>
           raw_hash: string
           relatorio_origem: string
           toneladas: number | null
           turno: string | null
         }
+        ComputedFields: never
         Insert: {
           cargas?: number | null
           created_at?: string
@@ -439,7 +450,7 @@ export type Database = {
           hora?: number | null
           id?: string
           material?: string | null
-          raw: Json
+          raw: NonNullable<Json>
           raw_hash: string
           relatorio_origem?: string
           toneladas?: number | null
@@ -455,7 +466,7 @@ export type Database = {
           hora?: number | null
           id?: string
           material?: string | null
-          raw?: Json
+          raw?: NonNullable<Json>
           raw_hash?: string
           relatorio_origem?: string
           toneladas?: number | null
@@ -478,6 +489,7 @@ export type Database = {
           relatorio: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           agente_host?: string | null
           agente_versao?: string | null
@@ -515,6 +527,7 @@ export type Database = {
           id: string
           uploaded_at: string
         }
+        ComputedFields: never
         Insert: {
           file_name: string
           file_path: string
@@ -541,6 +554,7 @@ export type Database = {
           ssrs_username: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           caminho_relatorio?: string
@@ -576,6 +590,7 @@ export type Database = {
           total_registros: number | null
           ultima_sincronizacao: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           erro?: string | null
@@ -607,12 +622,13 @@ export type Database = {
           frente: string | null
           frota: string | null
           id: string
-          raw: Json
+          raw: NonNullable<Json>
           raw_hash: string
           relatorio_origem: string
           turno: string | null
           viagens: number | null
         }
+        ComputedFields: never
         Insert: {
           ciclo_min?: number | null
           created_at?: string
@@ -621,7 +637,7 @@ export type Database = {
           frente?: string | null
           frota?: string | null
           id?: string
-          raw: Json
+          raw: NonNullable<Json>
           raw_hash: string
           relatorio_origem?: string
           turno?: string | null
@@ -635,7 +651,7 @@ export type Database = {
           frente?: string | null
           frota?: string | null
           id?: string
-          raw?: Json
+          raw?: NonNullable<Json>
           raw_hash?: string
           relatorio_origem?: string
           turno?: string | null
@@ -652,12 +668,13 @@ export type Database = {
           frota: string | null
           id: string
           minutos: number | null
-          raw: Json
+          raw: NonNullable<Json>
           raw_hash: string
           relatorio_origem: string
           sub_estado: string | null
           turno: string | null
         }
+        ComputedFields: never
         Insert: {
           categoria?: string | null
           created_at?: string
@@ -666,7 +683,7 @@ export type Database = {
           frota?: string | null
           id?: string
           minutos?: number | null
-          raw: Json
+          raw: NonNullable<Json>
           raw_hash: string
           relatorio_origem?: string
           sub_estado?: string | null
@@ -680,7 +697,7 @@ export type Database = {
           frota?: string | null
           id?: string
           minutos?: number | null
-          raw?: Json
+          raw?: NonNullable<Json>
           raw_hash?: string
           relatorio_origem?: string
           sub_estado?: string | null
@@ -697,11 +714,12 @@ export type Database = {
           frota: string | null
           id: string
           minutos: number | null
-          raw: Json
+          raw: NonNullable<Json>
           raw_hash: string
           relatorio_origem: string
           turno: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data_referencia: string
@@ -710,7 +728,7 @@ export type Database = {
           frota?: string | null
           id?: string
           minutos?: number | null
-          raw: Json
+          raw: NonNullable<Json>
           raw_hash: string
           relatorio_origem?: string
           turno?: string | null
@@ -723,7 +741,7 @@ export type Database = {
           frota?: string | null
           id?: string
           minutos?: number | null
-          raw?: Json
+          raw?: NonNullable<Json>
           raw_hash?: string
           relatorio_origem?: string
           turno?: string | null
@@ -739,7 +757,7 @@ export type Database = {
           frente_origem: string | null
           frota: string | null
           id: string
-          raw: Json
+          raw: NonNullable<Json>
           raw_hash: string
           relatorio_origem: string
           tempo_ciclo_min: number | null
@@ -747,6 +765,7 @@ export type Database = {
           turno: string | null
           viagens: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data_referencia: string
@@ -755,7 +774,7 @@ export type Database = {
           frente_origem?: string | null
           frota?: string | null
           id?: string
-          raw: Json
+          raw: NonNullable<Json>
           raw_hash: string
           relatorio_origem?: string
           tempo_ciclo_min?: number | null
@@ -771,7 +790,7 @@ export type Database = {
           frente_origem?: string | null
           frota?: string | null
           id?: string
-          raw?: Json
+          raw?: NonNullable<Json>
           raw_hash?: string
           relatorio_origem?: string
           tempo_ciclo_min?: number | null
