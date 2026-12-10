@@ -54,7 +54,8 @@ export function TelaFrota({ dados }: { dados: Gestao }) {
       <Card title="DF dia a dia · mês" right={<span className="text-sm font-bold text-gold">{fmtPct(df.mes)} DF acumulado</span>}>
         {pontos.length < 2 ? <p className="py-8 text-center text-sm text-muted-foreground">Dados insuficientes no mês</p> : <svg viewBox={`-24 -6 ${W + 30} ${H + 26}`} className="w-full" role="img" aria-label="Disponibilidade física dia a dia">
           {grades.map((g) => <g key={g}><line x1={0} x2={W} y1={y(g)} y2={y(g)} className="stroke-border" /><text x={-6} y={y(g) + 3} textAnchor="end" className="fill-muted-foreground text-[8px]">{g}</text></g>)}
-          <line x1={0} x2={W} y1={y(df.meta)} y2={y(df.meta)} className="stroke-alert" strokeWidth={2} /><polyline points={pts} fill="none" className="stroke-mine" strokeWidth={2} />
+          <line x1={0} x2={W} y1={y(df.meta)} y2={y(df.meta)} className="stroke-alert" strokeWidth={2} /><polyline points={pts} pathLength={1} fill="none" className="tv-chart-line stroke-mine" strokeWidth={2} />
+          <circle cx={x(pontos.length - 1)} cy={y(pontos[pontos.length - 1].df)} r={3} className="tv-chart-endpoint" />
           {pontos.map((p, i) => i % passoX === 0 ? <text key={p.dia} x={x(i)} y={H + 14} textAnchor="middle" className="fill-muted-foreground text-[8px]">{Number(p.dia.slice(8, 10))}</text> : null)}
         </svg>}
       </Card>

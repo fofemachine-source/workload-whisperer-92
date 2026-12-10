@@ -11,5 +11,5 @@ export function Pill({ t, children }: { t?: "alert" | "ok" | "warn"; children: R
   return <span className={`rounded-md border px-3 py-1.5 text-sm font-semibold ${color}`}>{children}</span>;
 }
 export function Bar({ label, value, max, color, right }: { label: string; value: number; max: number; color: string; right?: ReactNode }) {
-  return <div className="my-2 min-w-0"><div className="mb-1 flex justify-between gap-2 text-sm"><span>{label}</span><b>{right ?? value.toLocaleString("pt-BR")}</b></div><div className="h-2 overflow-hidden rounded-sm bg-muted"><motion.div className={`h-full ${color}`} initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, value / Math.max(1, max) * 100))}%` }} transition={{ duration: .8 }} /></div></div>;
+  return <div className="my-2 min-w-0"><div className="mb-1 flex justify-between gap-2 text-sm"><span>{label}</span><b>{right ?? value.toLocaleString("pt-BR")}</b></div><div className="h-2 overflow-hidden rounded-sm bg-muted"><motion.div className={`tv-bar-fill h-full ${color}`} initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, value / Math.max(1, max) * 100))}%` }} transition={{ duration: .8, ease: "easeOut" }} /></div></div>;
 }

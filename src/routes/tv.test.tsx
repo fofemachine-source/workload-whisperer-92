@@ -8,18 +8,18 @@ import Tv from "./tv";
 
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 describe("TV rotation", () => {
-  it("changes every 10 seconds in order: light dashboard, maintenance, stopped, light dashboard", () => {
+  it("changes every 15 seconds in order: light dashboard, maintenance, stopped, light dashboard", () => {
     vi.useFakeTimers();
     const { container } = render(<Tv />);
     const screen = () => container.querySelector("[data-tv-screen]")?.getAttribute("data-tv-screen");
     expect(screen()).toBe("0");
-    act(() => { vi.advanceTimersByTime(9999); });
+    act(() => { vi.advanceTimersByTime(14999); });
     expect(screen()).toBe("0");
     act(() => { vi.advanceTimersByTime(1); });
     expect(screen()).toBe("1");
-    act(() => { vi.advanceTimersByTime(10000); });
+    act(() => { vi.advanceTimersByTime(15000); });
     expect(screen()).toBe("2");
-    act(() => { vi.advanceTimersByTime(10000); });
+    act(() => { vi.advanceTimersByTime(15000); });
     expect(screen()).toBe("0");
   });
   it("cancels the rotation timer when TV is closed", () => {

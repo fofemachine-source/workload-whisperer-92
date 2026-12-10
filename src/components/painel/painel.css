@@ -9,9 +9,22 @@
 .tv-equipment-glow { filter: drop-shadow(0 0 3px hsl(var(--tv-equipment) / .6)); }
 @keyframes tv-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes tv-screen-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes tv-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-@keyframes tv-dig { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg) translateY(-2px); } }
+@keyframes tv-bounce {
+  0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 3px hsl(var(--tv-equipment) / .45)); }
+  50% { transform: translateY(-3px); filter: drop-shadow(0 0 7px hsl(var(--tv-equipment) / .85)); }
+}
+@keyframes tv-dig {
+  0%, 100% { transform: rotate(0deg) translateX(0); filter: drop-shadow(0 0 3px hsl(var(--tv-equipment) / .45)); }
+  50% { transform: rotate(-12deg) translateX(2px) translateY(-2px); filter: drop-shadow(0 0 8px hsl(var(--tv-equipment) / .9)); }
+}
 @keyframes tv-drive { from { transform: translateX(-120px); } to { transform: translateX(calc(100vw + 120px)); } }
+@keyframes tv-chart-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tv-chart-pulse { 0%, 100% { transform: scale(1); opacity: .8; } 50% { transform: scale(1.65); opacity: 1; } }
+@keyframes tv-bar-shine { from { transform: translateX(-120%); } to { transform: translateX(220%); } }
+.tv-chart-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tv-chart-draw 1.4s ease-out forwards; }
+.tv-chart-endpoint { fill: hsl(var(--mine)); transform-box: fill-box; transform-origin: center; animation: tv-chart-pulse 1.8s ease-in-out infinite; }
+.tv-bar-fill { position: relative; overflow: hidden; }
+.tv-bar-fill::after { content: ""; position: absolute; inset: 0; width: 45%; background: linear-gradient(90deg, transparent, hsl(var(--card) / .7), transparent); animation: tv-bar-shine 2.8s linear infinite; }
 .tv-shell .animate-progress { animation: tv-progress linear forwards; transform-origin: left; }
 .tv-shell .animate-screen-in { animation: tv-screen-in .3s ease-out; }
 .tv-shell .animate-bounce-slow { animation: tv-bounce .45s ease-in-out infinite; }
@@ -32,5 +45,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .tv-shell .animate-screen-in, .tv-shell .animate-dig, .tv-shell .animate-bounce-slow,
-  .tv-shell .animate-bounce-fast, .tv-truck-slow, .tv-truck-fast, .tv-truck-medium { animation: none; }
+  .tv-shell .animate-bounce-fast, .tv-truck-slow, .tv-truck-fast, .tv-truck-medium,
+  .tv-chart-line, .tv-chart-endpoint, .tv-bar-fill::after { animation: none; }
+  .tv-chart-line { stroke-dashoffset: 0; }
 }

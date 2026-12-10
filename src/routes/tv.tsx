@@ -6,7 +6,7 @@ import { Estrada } from "@/components/painel/Estrada";
 import { useGestao } from "@/lib/gestao";
 import "@/components/painel/painel.css";
 
-const INTERVALO = 10 * 1000;
+const INTERVALO = 15 * 1000;
 function Aguardando({ erro }: { erro: boolean }) {
   return <div className="flex min-h-[60vh] items-center justify-center"><div className="rounded-lg border border-border bg-card px-10 py-8 text-center shadow-sm"><p className="text-xl font-extrabold uppercase text-mine">Gestão à Vista</p><p className={`mt-2 text-sm ${erro ? "text-alert" : "text-muted-foreground"}`}>{erro ? "Sem conexão com a API da mina. Tentando de novo..." : "Carregando dados do MineOperate..."}</p></div></div>;
 }
