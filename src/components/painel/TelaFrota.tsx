@@ -1,4 +1,4 @@
-import { Card, Pill, Bar } from "./Ui";
+import { AnimatedNumber, Card, Pill, Bar } from "./Ui";
 import { fmtDataBR, fmtPct, type Gestao, type GestaoFrota, type Situacao } from "@/lib/gestao";
 import truckImg from "@/assets/truck.png";
 import excImg from "@/assets/excavator.png";
@@ -6,7 +6,7 @@ import perfImg from "@/assets/perfuratriz.png.asset.json";
 import carregImg from "@/assets/carregadeira.png.asset.json";
 
 function Anim({ icone }: { icone: GestaoFrota["icone"] }) {
-  if (icone === "caminhao") return <img src={truckImg} alt="Caminhão" className="tv-equipment-glow animate-bounce-slow h-10 w-14 shrink-0 object-contain" />;
+  if (icone === "caminhao") return <img src={truckImg} alt="Caminhão" className="tv-equipment-glow animate-truck-work h-10 w-14 shrink-0 object-contain" />;
   if (icone === "escavadeira") return <img src={excImg} alt="Escavadeira" className="tv-equipment-glow animate-dig h-10 w-14 shrink-0 object-contain" />;
   if (icone === "perfuratriz") return <img src={perfImg.url} alt="Perfuratriz" className="tv-equipment-glow animate-bounce-slow h-10 w-14 shrink-0 object-contain" />;
   return <span className="inline-block shrink-0 -scale-x-100"><img src={carregImg.url} alt="Carregadeira" className="tv-equipment-glow animate-bounce-fast h-10 w-14 shrink-0 object-contain" /></span>;
@@ -42,12 +42,12 @@ export function TelaFrota({ dados }: { dados: Gestao }) {
     <header className="flex flex-wrap items-start justify-between gap-4 rounded-lg border border-border bg-card px-6 py-4 shadow-sm">
       <div><h1 className="text-2xl font-extrabold uppercase text-mine">Gestão à Vista · Manutenção</h1>
         <p className="text-sm text-muted-foreground">{cab.turno && <>Turno {cab.turno} &nbsp;|&nbsp; </>}Dia {fmtDataBR(dados.dataReferencia)} &nbsp;|&nbsp; Atualizado {cab.atualizadoHora}{cab.dono && <> &nbsp;|&nbsp; Dono: {cab.dono}</>}</p></div>
-      <div className="flex flex-wrap gap-2"><Pill>{cab.totalEquipamentos} equipamentos</Pill><Pill t={cab.parados > 0 ? "alert" : "ok"}>{cab.parados} parados</Pill>
-        {cab.liberacoesPrevistasHoje !== null && <Pill>{cab.liberacoesPrevistasHoje} liberações previstas hoje</Pill>}{cab.diasSemAcidente !== null && <Pill t="ok">{cab.diasSemAcidente} dias sem acidente</Pill>}</div>
+      <div className="flex flex-wrap gap-2"><Pill><AnimatedNumber value={cab.totalEquipamentos} /> equipamentos</Pill><Pill t={cab.parados > 0 ? "alert" : "ok"}><AnimatedNumber value={cab.parados} /> parados</Pill>
+        {cab.liberacoesPrevistasHoje !== null && <Pill><AnimatedNumber value={cab.liberacoesPrevistasHoje} /> liberações previstas hoje</Pill>}{cab.diasSemAcidente !== null && <Pill t="ok"><AnimatedNumber value={cab.diasSemAcidente} /> dias sem acidente</Pill>}</div>
     </header>
     <div className="grid grid-cols-[1fr_1.2fr_1.5fr] gap-4">
       <Card title={`DF do dia · até ${df.ate} (em horas)`} className="border-t-4 border-t-mine">
-        <div className="flex flex-wrap items-end gap-6"><span className={`text-7xl font-extrabold ${corDia}`}>{fmtPct(df.dia)}</span><div className="pb-2 text-lg">Meta <b>{fmtPct(df.meta, 0)}</b><br />Mês <b>{fmtPct(df.mes)}</b></div></div>
+        <div className="flex flex-wrap items-end gap-6"><span className={`text-7xl font-extrabold ${corDia}`}><AnimatedNumber value={df.dia} decimals={1} suffix="%" pulse /></span><div className="pb-2 text-lg">Meta <b>{fmtPct(df.meta, 0)}</b><br />Mês <b><AnimatedNumber value={df.mes} decimals={1} suffix="%" /></b></div></div>
         {diff !== null && <p className={`mt-1 text-sm font-semibold ${diff >= 0 ? "text-ok" : "text-gold"}`}>{diff >= 0 ? `${diff.toLocaleString("pt-BR")} p.p. acima da meta` : `${Math.abs(diff).toLocaleString("pt-BR")} p.p. abaixo da meta`}</p>}
         {df.necessarioPorDia !== null && <p className="mt-4 border-t border-border pt-3 text-sm">Necessário até {df.ultimoDiaMes}: <b className="text-alert">{fmtPct(df.necessarioPorDia)} por dia</b></p>}
       </Card>
@@ -67,7 +67,7 @@ export function TelaFrota({ dados }: { dados: Gestao }) {
       <div className="divide-y divide-border">{frotas.map((f) => <div key={f.nome} className="grid grid-cols-[230px_1fr_150px] items-center gap-4 py-2.5">
         <div className="flex items-center gap-3"><Anim icone={f.icone} /><div><p className="font-bold text-mine">{f.nome}</p><p className="text-xs text-muted-foreground">{f.sub}</p></div></div>
         <div className="flex flex-wrap gap-1">{f.equipamentos.map((e) => <div key={e.nome} className={`relative w-11 rounded-sm border px-0.5 py-0.5 text-center text-[10px] leading-tight ${st[e.situacao]}`}><b className="block">{e.id}</b>{e.extra && <span className="block font-bold">{e.extra}</span>}<span className="block">{e.pct === null ? "—" : `${e.pct}%`}</span></div>)}</div>
-        <div className="flex items-center gap-2"><span className={`h-4 w-4 shrink-0 rounded-full ${bgDf(f.df, f.meta)}`} /><span className={`text-3xl font-extrabold ${corDf(f.df, f.meta)}`}>{f.df === null ? "—" : `${f.df}%`}</span><span className="text-xs text-muted-foreground">meta {f.meta}%</span></div>
+        <div className="flex items-center gap-2"><span className={`h-4 w-4 shrink-0 rounded-full ${bgDf(f.df, f.meta)}`} /><span className={`text-3xl font-extrabold ${corDf(f.df, f.meta)}`}><AnimatedNumber value={f.df} suffix="%" pulse /></span><span className="text-xs text-muted-foreground">meta {f.meta}%</span></div>
       </div>)}</div>
     </Card>
     <Card><div className="flex flex-wrap items-center gap-3"><div className="min-w-[200px]"><p className="text-sm font-bold uppercase text-mine">Preventivas do dia</p>{preventivas.total === 0 ? <p className="text-xl font-extrabold text-muted-foreground">Nenhuma hoje</p> : <p className={`text-xl font-extrabold ${preventivas.concluidas === preventivas.total ? "text-ok" : "text-alert"}`}>{preventivas.concluidas} de {preventivas.total} concluídas</p>}</div>
