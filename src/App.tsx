@@ -94,7 +94,7 @@ const AppContent = () => (
       <ExcelLiveProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Tv />} />
+            <Route path="/" element={<ProducaoDashboard />} />
             <Route path="/tv" element={<Tv />} />
             <Route path="/producao" element={<ProducaoDashboard />} />
             <Route path="/legado" element={<Index />} />
