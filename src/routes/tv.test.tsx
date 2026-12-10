@@ -1,14 +1,14 @@
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/ops/OpsCenter", () => ({ OpsCenter: () => <div /> }));
+vi.mock("@/components/dashboard/DashboardProducaoUM", () => ({ default: () => <div /> }));
 vi.mock("@/components/painel/Estrada", () => ({ Estrada: () => null }));
 vi.mock("@/lib/gestao", () => ({ useGestao: () => ({ data: undefined, isError: false, dataUpdatedAt: 0 }) }));
 import Tv from "./tv";
 
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 describe("TV rotation", () => {
-  it("changes every 10 seconds in order: OpsCenter, maintenance, stopped, OpsCenter", () => {
+  it("changes every 10 seconds in order: light dashboard, maintenance, stopped, light dashboard", () => {
     vi.useFakeTimers();
     const { container } = render(<Tv />);
     const screen = () => container.querySelector("[data-tv-screen]")?.getAttribute("data-tv-screen");

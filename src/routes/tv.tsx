@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { OpsCenter } from "@/components/ops/OpsCenter";
+import DashboardProducaoUM from "@/components/dashboard/DashboardProducaoUM";
 import { TelaFrota } from "@/components/painel/TelaFrota";
 import { TelaParados } from "@/components/painel/TelaParados";
 import { Estrada } from "@/components/painel/Estrada";
@@ -30,7 +30,7 @@ export default function Tv() {
   return <div className="tv-shell min-h-screen bg-background text-foreground" data-tv-screen={i}>
     <div className="fixed inset-x-0 top-0 z-50 h-1 bg-transparent"><div key={i} className="animate-progress h-1 bg-gold" style={{ animationDuration: `${INTERVALO}ms` }} /></div>
     <div key={i} className="animate-screen-in">
-      {i === 0 && <OpsCenter />}
+      {i === 0 && <DashboardProducaoUM />}
       {i === 1 && <div className="painel-claro min-h-screen p-4">{data ? <TelaFrota dados={data} /> : <Aguardando erro={isError} />}<div className="mt-4"><Estrada /></div></div>}
       {i === 2 && <div className="painel-claro min-h-screen p-4">{data ? <TelaParados dados={data} /> : <Aguardando erro={isError} />}<div className="mt-4"><Estrada /></div></div>}
     </div>
