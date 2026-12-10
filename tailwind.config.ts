@@ -19,6 +19,12 @@ export default {
         display: ["Montserrat", '"Segoe UI"', "Arial", "sans-serif"],
       },
       colors: {
+        mine: "hsl(var(--mine))",
+        ok: "hsl(var(--ok))",
+        alert: "hsl(var(--alert))",
+        warn: "hsl(var(--warn))",
+        gold: "hsl(var(--gold))",
+        prev: "hsl(var(--prev))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

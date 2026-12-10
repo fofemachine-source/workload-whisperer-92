@@ -15,6 +15,7 @@ import NotFound from "./pages/NotFound.tsx";
 import ProducaoDashboard from "./pages/ProducaoDashboard";
 import SsrsConfigPage from "./pages/admin/SsrsConfigPage";
 import IntegracaoStatusPage from "./pages/admin/IntegracaoStatusPage";
+import Tv from "./routes/tv";
 
 const queryClient = new QueryClient();
 const msalSupported = isMicrosoftAuthSupported();
@@ -94,6 +95,7 @@ const AppContent = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<ProducaoDashboard />} />
+            <Route path="/tv" element={<Tv />} />
             <Route path="/producao" element={<ProducaoDashboard />} />
             <Route path="/legado" element={<Index />} />
             <Route path="/monitoramento" element={<IntegracaoStatusPage />} />

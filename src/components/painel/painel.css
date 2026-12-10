@@ -1,0 +1,36 @@
+/* All light-panel tokens are scoped: the existing operational dashboard is unchanged. */
+.painel-claro {
+  --background: 0 4% 96%; --foreground: 0 0% 16%; --card: 0 0% 100%; --card-foreground: 0 0% 16%;
+  --border: 0 0% 85%; --muted: 0 0% 93%; --muted-foreground: 0 0% 45%; --primary-foreground: 0 0% 100%;
+  --mine: 144 52% 21%; --ok: 144 52% 32%; --alert: 354 70% 54%; --warn: 35 94% 43%; --gold: 40 75% 55%; --prev: 213 70% 48%;
+  background: hsl(var(--background)); color: hsl(var(--foreground));
+}
+.tv-shell { --gold: 40 75% 55%; --alert: 354 70% 54%; --tv-equipment: 45 93% 47%; }
+.tv-equipment-glow { filter: drop-shadow(0 0 3px hsl(var(--tv-equipment) / .6)); }
+@keyframes tv-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes tv-screen-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tv-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes tv-dig { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg) translateY(-2px); } }
+@keyframes tv-drive { from { transform: translateX(-120px); } to { transform: translateX(calc(100vw + 120px)); } }
+.tv-shell .animate-progress { animation: tv-progress linear forwards; transform-origin: left; }
+.tv-shell .animate-screen-in { animation: tv-screen-in .3s ease-out; }
+.tv-shell .animate-bounce-slow { animation: tv-bounce .45s ease-in-out infinite; }
+.tv-shell .animate-bounce-fast { animation: tv-bounce .35s ease-in-out infinite; }
+.tv-shell .animate-dig { animation: tv-dig 2.4s ease-in-out infinite; transform-origin: 30% 85%; }
+.tv-truck-slow { animation: tv-drive 18s linear infinite; }
+.tv-truck-fast { animation: tv-drive 12s linear -5s infinite; }
+.tv-truck-medium { animation: tv-drive 15s linear -9s infinite; }
+@media (max-width: 1100px) {
+  .painel-claro .grid-cols-\[1fr_1\.2fr_1\.5fr\], .painel-claro .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .painel-claro .grid-cols-\[2\.4fr_1fr\] { grid-template-columns: minmax(0, 1fr); }
+  .painel-claro .grid-cols-\[230px_1fr_150px\] { grid-template-columns: 180px minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .painel-claro .grid-cols-\[1fr_1\.2fr_1\.5fr\], .painel-claro .grid-cols-4,
+  .painel-claro .grid-cols-\[230px_1fr_150px\], .painel-claro .grid-cols-\[1fr_150px\] { grid-template-columns: minmax(0, 1fr); }
+  .painel-claro table { font-size: 11px; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-shell .animate-screen-in, .tv-shell .animate-dig, .tv-shell .animate-bounce-slow,
+  .tv-shell .animate-bounce-fast, .tv-truck-slow, .tv-truck-fast, .tv-truck-medium { animation: none; }
+}
