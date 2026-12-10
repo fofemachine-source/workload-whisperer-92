@@ -14,12 +14,14 @@ function Aguardando({ erro }: { erro: boolean }) {
 }
 export default function Tv() {
   const [i, setI] = useState(0);
+  const [anterior, setAnterior] = useState<number | null>(null);
   const [viewport, setViewport] = useState({ largura: window.innerWidth, altura: window.innerHeight });
   const { data, isError, dataUpdatedAt } = useGestao();
   const total = 3;
   useEffect(() => {
-    const t = setTimeout(() => setI((v) => (v + 1) % total), INTERVALO);
-    return () => clearTimeout(t);
+    const t = setTimeout(() => { setAnterior(i); setI((v) => (v + 1) % total); }, INTERVALO);
+    const f = anterior !== null ? setTimeout(() => setAnterior(null), 1000) : undefined;
+    return () => { clearTimeout(t); if (f) clearTimeout(f); };
   }, [i]);
   useEffect(() => {
     const ajustar = () => setViewport({ largura: window.innerWidth, altura: window.innerHeight });
@@ -40,11 +42,11 @@ export default function Tv() {
     <div className="fixed inset-x-0 top-0 z-50 h-1 bg-transparent"><div key={i} className="animate-progress h-1 bg-gold" style={{ animationDuration: `${INTERVALO}ms` }} /></div>
     <div className="tv-viewport">
       <div className="tv-stage" style={{ transform: `scale(${escala})` }}>
-        <div key={i} className="tv-screen animate-screen-in">
-          {i === 0 && <DashboardProducaoUM />}
-          {i === 1 && <div className="painel-claro">{data ? <TelaFrota dados={data} /> : <Aguardando erro={isError} />}<div className="mt-4"><Estrada /></div></div>}
-          {i === 2 && <div className="painel-claro">{data ? <TelaParados dados={data} /> : <Aguardando erro={isError} />}<div className="mt-4"><Estrada /></div></div>}
-        </div>
+        {[anterior, i].map((n, idx) => n === null ? null : <div key={n} className={`tv-screen tv-layer ${idx === 1 && anterior !== null ? "animate-screen-in" : ""}`} style={{ zIndex: idx }}>
+          {n === 0 && <DashboardProducaoUM />}
+          {n === 1 && <div className="painel-claro">{data ? <TelaFrota dados={data} /> : <Aguardando erro={isError} />}<div className="mt-4"><Estrada /></div></div>}
+          {n === 2 && <div className="painel-claro">{data ? <TelaParados dados={data} /> : <Aguardando erro={isError} />}<div className="mt-4"><Estrada /></div></div>}
+        </div>)}
       </div>
     </div>
     {(isError || data?.desatualizado) && data && <div role="status" className="fixed bottom-2 right-3 z-50 rounded-md bg-alert px-3 py-1 text-xs font-bold text-primary-foreground shadow">API indisponível · mostrando dados de {hora ?? data.cabecalho.atualizadoHora}</div>}

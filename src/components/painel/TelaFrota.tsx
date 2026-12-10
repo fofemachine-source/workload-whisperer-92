@@ -9,7 +9,7 @@ function Anim({ icone }: { icone: GestaoFrota["icone"] }) {
   if (icone === "caminhao") return <img src={truckImg} alt="Caminhão" className="tv-equipment-glow animate-truck-work h-10 w-14 shrink-0 object-contain" />;
   if (icone === "escavadeira") return <img src={excImg} alt="Escavadeira" className="tv-equipment-glow animate-dig h-10 w-14 shrink-0 object-contain" />;
   if (icone === "perfuratriz") return <img src={perfImg.url} alt="Perfuratriz" className="tv-equipment-glow animate-bounce-slow h-10 w-14 shrink-0 object-contain" />;
-  return <span className="inline-block shrink-0 -scale-x-100"><img src={carregImg.url} alt="Carregadeira" className="tv-equipment-glow animate-bounce-fast h-10 w-14 shrink-0 object-contain" /></span>;
+  return <img src={carregImg.url} alt="Carregadeira" className="tv-equipment-glow animate-bounce-fast h-10 w-14 shrink-0 object-contain" />;
 }
 const st: Record<Situacao, string> = {
   d: "border-ok/60 bg-card text-foreground", c: "border-alert bg-alert text-primary-foreground",

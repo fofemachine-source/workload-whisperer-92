@@ -9,6 +9,7 @@
 .tv-viewport { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; }
 .tv-stage { position: absolute; top: 0; left: 50%; width: 1920px; height: 1080px; margin-left: -960px; transform-origin: top center; }
 .tv-screen { width: 1920px; height: 1080px; }
+.tv-layer { position: absolute; inset: 0; background: hsl(var(--background)); }
 .tv-screen > .painel-claro, .tv-screen > .force-live-animation {
   box-sizing: border-box; width: 1920px; height: 1080px; min-height: 1080px;
   padding: 16px !important;
@@ -41,7 +42,7 @@
 .tv-bar-fill { position: relative; overflow: hidden; animation: tv-bar-pulse 2.4s ease-in-out infinite; }
 .tv-bar-fill::after { content: ""; position: absolute; inset: 0; width: 45%; background: linear-gradient(90deg, transparent, hsl(var(--card) / .7), transparent); animation: tv-bar-shine 2.8s linear infinite; }
 .tv-shell .animate-progress { animation: tv-progress linear forwards; transform-origin: left; }
-.tv-shell .animate-screen-in { animation: tv-screen-in .3s ease-out; }
+.tv-shell .animate-screen-in { animation: tv-screen-in 1s ease-in-out both; }
 .tv-shell .animate-bounce-slow { animation: tv-bounce .45s ease-in-out infinite; }
 .tv-shell .animate-bounce-fast { animation: tv-bounce .35s ease-in-out infinite; }
 .tv-shell .animate-dig { animation: tv-dig 2.4s ease-in-out infinite; transform-origin: 30% 85%; }
