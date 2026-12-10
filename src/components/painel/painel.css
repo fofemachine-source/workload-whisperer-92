@@ -5,7 +5,14 @@
   --mine: 144 52% 21%; --ok: 144 52% 32%; --alert: 354 70% 54%; --warn: 35 94% 43%; --gold: 40 75% 55%; --prev: 213 70% 48%;
   background: hsl(var(--background)); color: hsl(var(--foreground));
 }
-.tv-shell { --gold: 40 75% 55%; --alert: 354 70% 54%; --tv-equipment: 45 93% 47%; }
+.tv-shell { --gold: 40 75% 55%; --alert: 354 70% 54%; --tv-equipment: 45 93% 47%; height: 100vh; height: 100dvh; overflow: hidden; }
+.tv-viewport { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; }
+.tv-stage { position: absolute; top: 0; left: 50%; width: 1920px; height: 1080px; margin-left: -960px; transform-origin: top center; }
+.tv-screen { width: 1920px; height: 1080px; }
+.tv-screen > .painel-claro, .tv-screen > .force-live-animation {
+  box-sizing: border-box; width: 1920px; height: 1080px; min-height: 1080px;
+  padding: 16px !important;
+}
 .tv-equipment-glow { filter: drop-shadow(0 0 3px hsl(var(--tv-equipment) / .6)); }
 @keyframes tv-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes tv-screen-in { from { opacity: 0; } to { opacity: 1; } }
@@ -42,16 +49,6 @@
 .tv-truck-slow { animation: tv-drive 18s linear infinite; }
 .tv-truck-fast { animation: tv-drive 12s linear -5s infinite; }
 .tv-truck-medium { animation: tv-drive 15s linear -9s infinite; }
-@media (max-width: 1100px) {
-  .painel-claro .grid-cols-\[1fr_1\.2fr_1\.5fr\], .painel-claro .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .painel-claro .grid-cols-\[2\.4fr_1fr\] { grid-template-columns: minmax(0, 1fr); }
-  .painel-claro .grid-cols-\[230px_1fr_150px\] { grid-template-columns: 180px minmax(0, 1fr); }
-}
-@media (max-width: 640px) {
-  .painel-claro .grid-cols-\[1fr_1\.2fr_1\.5fr\], .painel-claro .grid-cols-4,
-  .painel-claro .grid-cols-\[230px_1fr_150px\], .painel-claro .grid-cols-\[1fr_150px\] { grid-template-columns: minmax(0, 1fr); }
-  .painel-claro table { font-size: 11px; overflow-wrap: anywhere; }
-}
 @media (prefers-reduced-motion: reduce) {
   .tv-shell .animate-screen-in, .tv-shell .animate-dig, .tv-shell .animate-bounce-slow,
   .tv-shell .animate-bounce-fast, .tv-shell .animate-truck-work, .tv-truck-slow, .tv-truck-fast, .tv-truck-medium,
