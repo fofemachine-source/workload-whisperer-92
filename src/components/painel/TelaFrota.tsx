@@ -1,14 +1,15 @@
-import { Construction, Drill } from "lucide-react";
 import { Card, Pill, Bar } from "./Ui";
 import { fmtDataBR, fmtPct, type Gestao, type GestaoFrota, type Situacao } from "@/lib/gestao";
 import truckImg from "@/assets/truck.png";
 import excImg from "@/assets/excavator.png";
+import perfImg from "@/assets/perfuratriz.png.asset.json";
+import carregImg from "@/assets/carregadeira.png.asset.json";
 
 function Anim({ icone }: { icone: GestaoFrota["icone"] }) {
   if (icone === "caminhao") return <img src={truckImg} alt="Caminhão" className="tv-equipment-glow animate-bounce-slow h-10 w-14 shrink-0 object-contain" />;
   if (icone === "escavadeira") return <img src={excImg} alt="Escavadeira" className="tv-equipment-glow animate-dig h-10 w-14 shrink-0 object-contain" />;
-  if (icone === "perfuratriz") return <Drill aria-label="Perfuratriz" className="tv-equipment-glow animate-bounce-slow h-10 w-14 shrink-0 text-gold" />;
-  return <span className="inline-block shrink-0 -scale-x-100"><Construction aria-label="Carregadeira" className="tv-equipment-glow animate-bounce-fast h-10 w-14 shrink-0 text-gold" /></span>;
+  if (icone === "perfuratriz") return <img src={perfImg.url} alt="Perfuratriz" className="tv-equipment-glow animate-bounce-slow h-10 w-14 shrink-0 object-contain" />;
+  return <span className="inline-block shrink-0 -scale-x-100"><img src={carregImg.url} alt="Carregadeira" className="tv-equipment-glow animate-bounce-fast h-10 w-14 shrink-0 object-contain" /></span>;
 }
 const st: Record<Situacao, string> = {
   d: "border-ok/60 bg-card text-foreground", c: "border-alert bg-alert text-primary-foreground",
