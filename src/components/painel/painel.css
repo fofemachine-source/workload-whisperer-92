@@ -56,3 +56,7 @@
   .tv-chart-line, .tv-chart-endpoint, .tv-number-pop, .tv-bar-fill, .tv-bar-fill::after { animation: none; }
   .tv-chart-line { stroke-dashoffset: 0; }
 }
+/* Last screen (Equipamentos parados): larger shared Card/Pill/Bar text */
+.tv-parados h2 { font-size: 1.5rem; line-height: 2rem; }
+.tv-parados .text-sm { font-size: 1.25rem; line-height: 1.75rem; }
+.tv-parados .h-2 { height: .75rem; }
