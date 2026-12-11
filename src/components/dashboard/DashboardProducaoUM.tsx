@@ -976,23 +976,27 @@ function getMetaFrotaMes(fleetName: string, tipo: "df" | "ut", month?: number): 
     } else if (atualizadoEm) {
       dataTxt = new Date(atualizadoEm).toLocaleDateString("pt-BR");
     }
-    const turnoTxt = shiftInfo.elapsedHours >= 0 && new Date().getHours() >= 6 && new Date().getHours() < 18
-      ? "Turno A (06:00–18:00)"
-      : "Turno B (18:00–06:00)";
+    void dataTxt;
+    const agora = new Date();
+    const turnoTxt = agora.getHours() >= 6 && agora.getHours() < 18 ? "TURNO A" : "TURNO B";
+    const horaAgora = agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     const hora = atualizadoEm ? new Date(atualizadoEm).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "—";
-    return `${dataTxt} · ${turnoTxt} · atualizado ${hora}`;
+    return `${turnoTxt} · ${horaAgora} | Última atualização: ${hora}`;
   })();
 
   // Séries diárias por contrato (campos da API, sem cálculo)
+  const hojeIso = (() => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; })();
   const dailyLav = (dashboardData?.producaoDiaria ?? []).slice(-7).map((d: any) => ({
     dia: d.data && String(d.data).includes("-") ? `${String(d.data).split("-")[2]}/${String(d.data).split("-")[1]}` : d.data,
     Programada: d.programadoLav ?? null,
     Real: d.realLav ?? null,
+    hoje: String(d.data ?? "").slice(0, 10) === hojeIso,
   }));
   const dailyRet = (dashboardData?.producaoDiaria ?? []).slice(-7).map((d: any) => ({
     dia: d.data && String(d.data).includes("-") ? `${String(d.data).split("-")[2]}/${String(d.data).split("-")[1]}` : d.data,
     Programada: d.programadoRet ?? null,
     Real: d.realRet ?? null,
+    hoje: String(d.data ?? "").slice(0, 10) === hojeIso,
   }));
 
   // Frentes por contrato (escavadeirasDetalhado, só as que produzem)
@@ -1034,16 +1038,16 @@ function getMetaFrotaMes(fleetName: string, tipo: "df" | "ut", month?: number): 
       </div>
 
       <SectionSep label="Visão Micro" />
-      <div className="grid grid-cols-2 gap-2 items-stretch">
-        <div className="flex flex-col gap-2 min-w-0">
-          <FrentesTable tipo="LAV" rows={frentesLav} card={cards?.lav} className="flex-1" />
-          <FrentesTable tipo="RET" rows={frentesRet} card={cards?.ret} className="flex-1" />
-        </div>
+      <div className="grid grid-cols-2 gap-2 items-start">
+        <FrentesTable tipo="LAV" rows={frentesLav} card={cards?.lav} />
+        <FrentesTable tipo="RET" rows={frentesRet} card={cards?.ret} />
+      </div>
 
+      <div className="mt-2">
         <UMCard className="p-3 flex flex-col">
           <UMTitle>Indicadores por frota · disponibilidade, utilização e produtividade</UMTitle>
-          <div className="flex flex-col flex-1 justify-evenly">
-            {frotasDfRender.map((item) => {
+          <div className="grid grid-cols-2 gap-x-6">
+            {[...frotasDfRender].sort((a, b) => (a.type === b.type ? 0 : a.type === "exc" ? -1 : 1)).map((item) => {
               const utItem = frotasUtRender.find((u) => u.name === item.name);
               const linhas = [
                 { label: "DISPO", value: item.df, meta: item.meta, color: item.df >= item.meta ? UM.green : UM.red },
@@ -1068,24 +1072,16 @@ function getMetaFrotaMes(fleetName: string, tipo: "df" | "ut", month?: number): 
                       <div className="text-[15px] font-semibold tabular-nums" style={{ color: item.ativos < item.total ? UM.goldText : UM.text2 }}>
                         ({item.eq})
                       </div>
+                      {item.paradas && item.paradas.length > 0 && (
+                        <div className="text-[13px] font-bold whitespace-nowrap" style={{ color: UM.red }}>
+                          <span className="um-arrow-pulse">●</span> {item.paradas[0].equipamento}{item.paradas[0].motivo ? ` · ${item.paradas[0].motivo}` : ""}
+                          {item.paradas.length > 1 && <span style={{ color: UM.text2 }}> (+{item.paradas.length - 1})</span>}
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  <div className="flex-1 flex items-center justify-center gap-1.5 min-w-0">
-                    {item.paradas && item.paradas.length > 0 ? (
-                      <div className="flex items-center justify-center gap-1.5">
-                        {item.paradas.slice(0, 4).map((parada: any, idx: number) => (
-                          <LuzAviso key={parada.id || `${item.name}-${idx}`} parada={parada} />
-                        ))}
-                        {item.paradas.length > 4 && (
-                          <div className="w-[32px] h-[32px] rounded-[10px] border text-xs font-bold flex items-center justify-center" style={{ borderColor: UM.border, color: UM.text2 }}>
-                            +{item.paradas.length - 4}
-                          </div>
-                        )}
-                      </div>
-                    ) : null}
-                  </div>
-
+                  <div className="flex-1 min-w-0" />
                   <div className="flex flex-col gap-1.5 flex-shrink-0 w-[270px]">
                     {linhas.map((l) => {
                       const pct = Math.max(0, Math.min(100, Number(l.value) || 0));
@@ -1106,13 +1102,13 @@ function getMetaFrotaMes(fleetName: string, tipo: "df" | "ut", month?: number): 
                     })}
                   </div>
 
-                  <div className="w-[70px] flex-shrink-0 border-l pl-2 text-right whitespace-nowrap" style={{ borderColor: UM.border }}>
-                    <div className="text-[11px] font-bold" style={{ color: UM.green }}>{isTrk ? "TKPH" : "PROD"}</div>
-                    <div className="text-[22px] font-bold tabular-nums leading-tight" style={{ color: UM.text }}>
-                      {isTrk ? (isNum(tkphVal) ? <AnimNum value={tkphVal} /> : "—") : "—"}
+                  {isTrk && isNum(tkphVal) && (
+                    <div className="w-[70px] flex-shrink-0 border-l pl-2 text-right whitespace-nowrap" style={{ borderColor: UM.border }}>
+                      <div className="text-[11px] font-bold" style={{ color: UM.green }}>TKPH</div>
+                      <div className="text-[22px] font-bold tabular-nums leading-tight" style={{ color: UM.text }}><AnimNum value={tkphVal} /></div>
+                      <div className="text-[10px]" style={{ color: UM.text3 }}>{tkphData}</div>
                     </div>
-                    <div className="text-[10px]" style={{ color: UM.text3 }}>{isTrk ? tkphData : "t/h efetiva"}</div>
-                  </div>
+                  )}
                 </div>
               );
             })}

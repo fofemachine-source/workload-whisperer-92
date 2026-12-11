@@ -75,17 +75,15 @@ export function SectionSep({ label }: { label: string }) {
 }
 
 /* ---------- Header ---------- */
-export function UMHeader({ logo, info, onVisaoChange }: { logo: string; info: string; onVisaoChange?: () => void }) {
+export function UMHeader({ logo, info }: { logo: string; info: string; onVisaoChange?: () => void }) {
   return (
-    <UMCard className="px-4 py-2 flex items-center justify-between gap-4">
+    <div className="rounded-[12px] px-4 py-2 flex items-center justify-between gap-4" style={{ background: "#000000", color: "#FFFFFF" }}>
       <div className="flex items-center gap-4 min-w-0">
-        <img src={logo} alt="U&M" style={{ height: 34 }} className="object-contain" />
-        <span className="text-[20px] font-semibold tracking-[0.06em] whitespace-nowrap" style={{ color: UM.green }}>
-          DASHBOARD OPERACIONAL · MINA
-        </span>
-        <span className="text-[14px] font-medium whitespace-nowrap" style={{ color: UM.text2 }}>{info}</span>
+        <span className="rounded-[6px] bg-white px-2 py-1 flex items-center"><img src={logo} alt="U&M" style={{ height: 28 }} className="object-contain" /></span>
+        <span className="text-[20px] font-semibold tracking-[0.06em] whitespace-nowrap">DASHBOARD OPERACIONAL · MINA</span>
       </div>
-    </UMCard>
+      <span className="text-[18px] font-bold whitespace-nowrap tabular-nums">{info}</span>
+    </div>
   );
 }
 
@@ -115,7 +113,10 @@ export function ContratoCard({ tipo, data, mensal }: { tipo: "LAV" | "RET"; data
   const isLav = tipo === "LAV";
   const cor = isLav ? UM.green : UM.goldText;
   const d = data ?? {};
-  const ritmoAbaixo = isNum(d.ritmo) && isNum(d.meta) && Number(d.ritmo) < Number(d.meta);
+  const temMeta = isNum(d.ritmo) && isNum(d.meta);
+  const ritmoCor = temMeta ? (Number(d.ritmo) >= Number(d.meta) ? UM.green : UM.red) : UM.text;
+  const temAder = isNum(d.aderencia);
+  const faixaCor = temAder ? (Number(d.aderencia) >= 100 ? UM.green : UM.red) : "#9A9A99";
   const dif = d.diferencaProjetada;
   const difPos = isNum(dif) && Number(dif) >= 0;
   return (
@@ -142,32 +143,30 @@ export function ContratoCard({ tipo, data, mensal }: { tipo: "LAV" | "RET"; data
         </div>
         <div className="grid grid-cols-2 gap-2 min-w-0">
           <SubBox title="Turno">
-            <Row label="Programado do turno" value={<T v={d.previstoTurno} />} />
-            <Row label="Programado até agora" value={<T v={d.previstoAteAgora} />} />
-            <Row label="Projeção do turno" value={<T v={d.projecao} />} />
+            <Row label="Prog. turno" value={<T v={d.previstoTurno} />} />
+            <Row label="Prog. até agora" value={<T v={d.previstoAteAgora} />} />
+            <Row label="Proj. turno" value={<T v={d.projecao} />} />
           </SubBox>
           <SubBox title="Dia">
-            <Row label="Programado do dia" value={<T v={d.projetadoDia} />} />
-            <Row label="Realizado do dia" value={<T v={d.acumuladoDia} />} />
-            <Row label="Projeção do dia" value={<T v={d.dia?.projecao} />} />
+            <Row label="Prog. dia" value={<T v={d.projetadoDia} />} />
+            <Row label="Real. dia" value={<T v={d.acumuladoDia} />} />
+            <Row label="Proj. dia" value={<T v={d.dia?.projecao} />} />
           </SubBox>
           <SubBox title="Ritmo (t/h)">
-            <Row label="Ritmo atual" value={<TH v={d.ritmo} />} color={ritmoAbaixo ? UM.red : UM.text} />
+            <Row label="Ritmo atual" value={<TH v={d.ritmo} />} color={ritmoCor} />
             <Row label="Meta do turno" value={<TH v={d.meta} />} />
-            <Row label="Necessário no turno" value={<TH v={d.precisa} />} />
+            <Row label="Nec. turno" value={<TH v={d.precisa} />} />
           </SubBox>
           <SubBox title="Mês">
-            <Row label="Realizado no mês" value={<T v={mensal} />} />
-            <Row label="Projeção do mês" value="—" />
-            <Row label="Necessário por dia" value="—" />
+            <Row label="Real. mês" value={<T v={mensal} />} />
           </SubBox>
         </div>
       </div>
-      <div className="flex items-center justify-center gap-10 py-1.5 text-[17px] font-bold whitespace-nowrap" style={{ background: UM.red, color: "#FFFFFF" }}>
-        <span>ADERÊNCIA {isNum(d.aderencia) ? `${d.aderencia}%` : "—"}</span>
+      <div className="flex items-center justify-center gap-6 py-1.5 text-[17px] font-bold whitespace-nowrap" style={{ background: faixaCor, color: "#FFFFFF" }}>
+        <span>ADERÊNCIA PROJETADA {temAder ? `${d.aderencia}%` : "—"}</span>
+        <span>|</span>
         <span>
-          DIF. PROJETADA NO TURNO {isNum(dif) ? (difPos ? "▲" : <span className="um-arrow-pulse">▼</span>) : ""}{" "}
-          {isNum(dif) ? <><AnimNum value={dif} /> t</> : "—"}
+          DESVIO PROJETADO {isNum(dif) ? <>{difPos ? "+" : "−"}{fmtInt(Math.abs(Number(dif)))} t</> : "—"}
         </span>
       </div>
     </UMCard>
@@ -179,13 +178,15 @@ const kLabel = (v: any) => (isNum(v) && Number(v) > 0 ? `${Math.round(Number(v) 
 
 export function DailyContratoChart({ title, data, realColor, titleColor }: { title: string; data: any[]; realColor: string; titleColor: string }) {
   return (
-    <UMCard className="p-3 flex flex-col h-[235px]">
+    <UMCard className="p-3 flex flex-col h-[215px]">
       <UMTitle
         color={titleColor}
         right={
-          <div className="flex items-center gap-3 text-[12px] font-semibold" style={{ color: UM.text }}>
-            <span className="flex items-center gap-1"><span className="w-3 h-3" style={{ background: UM.prog }} />Programada</span>
-            <span className="flex items-center gap-1"><span className="w-3 h-3" style={{ background: realColor }} />Real</span>
+          <div className="flex items-center gap-2 text-[11px] font-semibold whitespace-nowrap" style={{ color: UM.text }}>
+            <span className="flex items-center gap-1"><span className="w-3 h-3" style={{ background: UM.prog }} />Prog.</span>
+            <span className="flex items-center gap-1"><span className="w-3 h-3" style={{ background: UM.green }} />Real ≥ meta</span>
+            <span className="flex items-center gap-1"><span className="w-3 h-3" style={{ background: UM.red }} />Real &lt; meta</span>
+            <span className="flex items-center gap-1"><span className="w-3 h-3" style={{ background: UM.text2 }} />Parcial*</span>
           </div>
         }
       >
@@ -196,7 +197,7 @@ export function DailyContratoChart({ title, data, realColor, titleColor }: { tit
           <p className="text-[12px] text-center pt-10" style={{ color: UM.text3 }}>Sem dados</p>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={data} margin={{ top: 22, right: 4, left: 4, bottom: 0 }} barGap={2}>
+            <BarChart data={data.map((r) => ({ ...r, dia: r.hoje ? `${r.dia}*` : r.dia }))} margin={{ top: 22, right: 4, left: 4, bottom: 0 }} barGap={2}>
               <XAxis dataKey="dia" tick={{ fontSize: 12, fill: "#2C2D2D", fontWeight: 600, fontFamily: "Montserrat" }} axisLine={{ stroke: UM.border }} tickLine={false} />
               <Tooltip
                 contentStyle={{ background: "#fff", border: `1px solid ${UM.border}`, borderRadius: 8, fontFamily: "Montserrat", fontSize: 12 }}
@@ -206,6 +207,9 @@ export function DailyContratoChart({ title, data, realColor, titleColor }: { tit
                 <LabelList dataKey="Programada" position="top" formatter={kLabel} fill="#2C2D2D" fontSize={12} fontWeight={600} style={{ fontSize: 12, fill: "#2C2D2D", fontWeight: 600, fontFamily: "Montserrat" }} />
               </Bar>
               <Bar dataKey="Real" fill={realColor} radius={[2, 2, 0, 0]} animationDuration={800} animationBegin={120} animationEasing="ease-out">
+                {data.map((r, i) => (
+                  <Cell key={i} fill={r.hoje ? UM.text2 : !isNum(r.Programada) ? UM.text3 : Number(r.Real) >= Number(r.Programada) ? UM.green : UM.red} />
+                ))}
                 <LabelList dataKey="Real" position="top" formatter={kLabel} fill="#2C2D2D" fontSize={12} fontWeight={600} style={{ fontSize: 12, fill: "#2C2D2D", fontWeight: 600, fontFamily: "Montserrat" }} />
               </Bar>
             </BarChart>
@@ -226,8 +230,8 @@ const frenteCor = (n: string, i: number) => {
 export function FrenteDonut({ data }: { data: Array<{ name: string; value: number; pct: number }> }) {
   const total = data.reduce((s, r) => s + r.value, 0);
   return (
-    <UMCard className="p-3 flex flex-col h-[235px]">
-      <UMTitle>Produção por frente (t) · dia</UMTitle>
+    <UMCard className="p-3 flex flex-col h-[215px]">
+      <UMTitle>Produção do dia por contrato</UMTitle>
       {data.length === 0 ? (
         <p className="text-[12px] text-center pt-10" style={{ color: UM.text3 }}>Sem dados</p>
       ) : (
@@ -284,7 +288,7 @@ const Dif = ({ v, bold }: { v: any; bold?: boolean }) => {
   const pos = Number(v) >= 0;
   return (
     <span className={bold ? "font-bold" : "font-semibold"} style={{ color: pos ? UM.green : UM.red }}>
-      {pos ? "▲" : <span className="um-arrow-pulse">▼</span>} {fmtInt(v)} t
+      {pos ? "+" : "−"}{fmtInt(Math.abs(Number(v)))} t
     </span>
   );
 };
@@ -318,8 +322,8 @@ export function FrentesTable({ tipo, rows, card, className = "" }: { tipo: "LAV"
         color={cor}
         right={
           <div className="flex items-center gap-3 text-[12px] font-semibold whitespace-nowrap" style={{ color: UM.text }}>
-            <span><span style={{ color: UM.green }}>▲</span> acima do programado</span>
-            <span><span style={{ color: UM.red }}>▼</span> gap</span>
+            <span><span style={{ color: UM.green }}>+</span> acima do programado</span>
+            <span><span style={{ color: UM.red }}>−</span> abaixo</span>
           </div>
         }
       >
@@ -335,7 +339,7 @@ export function FrentesTable({ tipo, rows, card, className = "" }: { tipo: "LAV"
             <th className={`${th} text-right`}>Realizado</th>
             <th className={`${th} text-right`}>Projeção</th>
             <th className={`${th} text-right`}>Programado</th>
-            <th className={`${th} text-right`}>Dif. projetada</th>
+            <th className={`${th} text-right`}>Dif. proj.</th>
           </tr>
         </thead>
         <tbody>
